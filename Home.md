@@ -7,3 +7,4 @@ Welcome to the SurrealismUI wiki!
 |Basic components|2|
 |Data components|3|
 |Feedback components|4|
+|Updates|5|
