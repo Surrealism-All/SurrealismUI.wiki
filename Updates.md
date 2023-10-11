@@ -1,5 +1,12 @@
 # Updates
 
+- V0.1.6
+  - solve `SURLoading` animation!
+
+- V0.1.5
+  - add `SURMenu`
+  - enhance `SURTip` (the location of the tip can be changed now  and you can show it with hover ! )
+
 - V0.1.4
   - add `SURTip`
   - add `SURLoading`
