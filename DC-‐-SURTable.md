@@ -3,8 +3,7 @@
 This is the outter of the Table, and the column data of the table is separated from the outter
 The outter only serves as a standard layout , this is a zero cost construction
 
-这是表的外壳，表的列数据与外壳分开,外壳只是一个标准布局，这是一个零成本的建筑
-
+这是表的外壳，表的列数据与外壳分开,外壳只是一个标准布局，这是一个零成本的构建
 ## properties
 
  - see SURCard
