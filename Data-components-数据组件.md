@@ -1,4 +1,4 @@
-# Data components
+# DC 数据组件
 
 - SURTag : 标签组件 Tag Component
 - SURTable (SURTableColumn) : 表格组件 Table Component
