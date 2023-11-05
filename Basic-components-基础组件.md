@@ -1,21 +1,20 @@
-# Basic components
-## SURText
+# SURText
 
  It is the simplest and most common component in SurrealismUI
 
-### properties:
+## properties:
 
  - `in property <Themes> theme` : Surrealism themes
  - `in-out property <string> content` : the content in SURText
 
-### callbacks: 
+## callbacks: 
 
-### functions:
+## functions:
 
  - `pure public function get()->string` : get content
  - `public function set(content:string)` : set content
 
-### example
+## example
 
 ```
 import {SURText} from "../../index.slint";
