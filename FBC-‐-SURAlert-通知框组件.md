@@ -6,7 +6,7 @@ SURAlert用于在页面上显示重要提示信息
 
 ## properties
 
-* `private property <Themes> theme` : Surrealism theme ⛔
+* `private property <Themes> theme` : Surrealism theme 
 * `in-out property <string> content` :  alert content you want to display
 * `in-out property <bool> is-show` : show the alert or not
 * `in property <ResType> res-type` : result type👍
