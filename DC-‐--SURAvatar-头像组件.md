@@ -1,14 +1,14 @@
-### SURAvatar
+# SURAvatar
 SURAvatar is a avatar component that defaults to rendering using `IconSource.icons.Avatar` when no specific image is specified
 
 SURAvatar是一个头像组件，当不进行指定图片时默认使用`IconSource.icons.Avatar`进行渲染
 
-#### properties
+## properties
 
 * `in property <length> avatar-size` : avatar size
 * `in property <image> avatar` : avatar image
 
-#### example
+## example
 
 ```
 import {SURAvatar} from "../../index.slint";
