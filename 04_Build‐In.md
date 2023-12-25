@@ -46,4 +46,9 @@ Root Theme Styles
 
 ### FontProps
 
+- font-family (string) : font family
+- font-size (length) : font size (16px👍)
+- font-weight (int) : font weight [100,900] 500==Normal 
+- font-italic (bool) : font italic
+- color (brush) : font color
 
