@@ -1,23 +1,21 @@
-# BC 基础组件
-
-## `SText` 文字
+# `SText` 文字
 
 It is the simplest and most common component in SurrealismUI
 
 It can display text , SText inherits Text and add theme property
 
-### properties inherits Text
+## properties inherits Text
 
 - in property <Themes> theme : Surrealism themes
 
-### callbacks: 
+## callbacks: 
 
-### functions:
+## functions:
 
 - pure public function get()->string : get content
 - public function set(content:string) : set content
 
-### example
+## example
 
 ```slint
 import {SText} from "../../index.slint";
@@ -48,11 +46,11 @@ component TestText inherits Window {
 }
 ```
 
-## `SButton` 按钮
+# `SButton` 按钮
 
 SButton is a button component that you can freely perform regular properties operations on
 
-### properties inherits SCard
+## properties inherits SCard
 
 - in property <image> icon : button icon in the left;
 - in property <bool> show-icon : show icon or not;
@@ -61,13 +59,13 @@ SButton is a button component that you can freely perform regular properties ope
 - in property <length> letter-spacing : text letter-spacing;
 - in property <bool> round  : button is round or not;
 
-### functions
+## functions
 
-### callbacks 
+## callbacks 
 
 - clicked : run if you click the button
 
-### example
+## example
 
 ```slint
 import {SButton} from "../../index.slint";
@@ -124,6 +122,125 @@ component TestButton inherits Window {
     x: 200px;
     y: 200px;
     theme:Themes.Warning;
+  }
+}
+```
+# `SDivider` 分割线
+
+A divider groups sections of content to create visual rhythm and hierarchy.
+ 
+Use dividers along with spacing and headers to organize content in your layout. 
+
+## properties inherits SCard
+## functions
+## callbacks
+## exmaple
+```slint
+import {SDivider} from "../../index.slint";
+import {Themes} from "../../use/index.slint";
+component TestDivider inherits Window {
+  height: 400px;
+  width: 400px;
+  background: #535353;
+  
+  SDivider {
+    y: 60px;
+    width: 380px;
+  }
+  SDivider {
+    y: 120px;
+    width: 380px;
+    theme:Themes.Error;
+  }
+  SDivider {
+    y: 180px;
+    width: 380px;
+    theme:Themes.Primary;
+  }
+  SDivider {
+    y: 240px;
+    width: 380px;
+    theme:Themes.Light;
+  }
+}
+```
+# SIcon
+
+this is a icon container, better than Image
+
+## properties:
+
+- in property <Themes> theme : surrealism theme;
+- in property <image> source : icon source;
+- in-out property <brush> colorize : icon color;
+- in property <ImageFit> image-fit : origin Image.image-fit;
+- in property <ImageRendering> image-rendering : origin Image.image-rendering;
+- in-out property <RotationProps> rotation : origin Image.rotation props;
+
+## callbacks: 
+- callback clicked : run if you click the icon
+
+## example
+
+```slint
+SIcon{
+    height: 30px;
+    width: 30px;
+    colorize: self.get-colorize();
+    source: @image-url("../../icons/sd-card.svg");
+    theme: Themes.Primary;
+}
+```
+
+# SCard
+
+A very simple universal card without any layout or restrictions
+
+you can add anything you want to the card
+
+## properties inherits Rectangle
+- in property <Themes> theme : Surrealism theme;
+- in property <length> card-height: card height (not contain padding);
+- in property <length> card-width: card width (not contain padding);
+- in property <PaddingType> padding-type : padding type;
+- in property <ShadowType> shadow-type : shadow type;
+- in property <BorderType> border-type : border type;
+- in property <int> font-weight : font weight;
+- in property <length> font-size: font size;
+- in property <brush> font-color : font color;
+- in property <bool> font-italic : font italic;
+- in property <string> font-family : font family;
+- in-out property <PaddingProps> card-padding : inner card padding struct;
+- in-out property <BorderProps> card-border : inner card border struct;
+- in-out property <ShadowProps> card-shadow : inner card shadow struct;
+## example
+
+```slint
+import {SButton,SCard,SText} from "../../index.slint";
+import {Themes} from "../../use/index.slint";
+
+
+export component TestCard inherits Window {
+  height: 400px;
+  width: 600px;
+  VerticalLayout {
+    padding: 20px;
+    spacing: 20px;
+    SCard {
+      SText {
+        text: "card";
+      }
+    }
+    SCard {
+      card-height: 36px;
+      card-width: 168px;
+      theme: Light;
+    }
+    SCard {
+      card-height: 124px;
+      width: 400px;
+      theme: Primary;
+    }
   }
 }
 ```
