@@ -21,5 +21,5 @@
 |SURPersona(个人信息组件)|This component is used to display simple user introduction information|
 |SURBadge(勋章组件)|SBadge is a quick way to display user status or events|
 |SURProgress(进度条组件)|SProgress is commonly used to display download progress or event processing progress.And you can fully control it through the progress property|
-|SURTree(文件树组件)|STree can be used to display directory structure, forming a parent-child relationship, and can be easily displayed|
+|SURTree(树型组件)|STree can be used to display directory structure, forming a parent-child relationship, and can be easily displayed|
 |SURFile(文件组件)|SFile can help users present file selectors GUI|
