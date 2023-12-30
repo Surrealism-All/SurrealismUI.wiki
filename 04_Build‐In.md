@@ -41,14 +41,107 @@
 Root Theme Styles
 
 - out property <FontProps> sur-font : SurrealismUI default font styles
-
+- in-out property <length> tag-size : tag size to `STag`
+- out property <brush> font-light : font color - light #fff
+- out property <brush> font-black : font color - black #000
+- in-out property <ThemeColor> sur-theme-colors : SurrealismUI theme colors
+- in-out property <brush> radio-active : radio active color
+- out property <ThemePadding> sur-padding : theme padding
+- out property <ThemeBorder> sur-border : theme border
+- out property <{low:{shadow1:percent,shadow2:percent},high:{shadow1:percent,shadow2:percent}}> sur-opacity : theme opacity
+- out property <duration> sur-an-duration : theme animation duration
+- out property <easing> sur-an-easing : theme animation easing
+- in-out property <SizeProps> sur-size : the size of components
+- out property <length> scroll-bar-width : scroll bar width
+- out property <ThemeShadow> sur-shadow : theme shadow
+- out property <ThemeSpace> sur-spacing : theme spacing
 ## Structs
 
 ### FontProps
-
 - font-family (string) : font family
 - font-size (length) : font size (16px👍)
 - font-weight (int) : font weight [100,900] 500==Normal 
 - font-italic (bool) : font italic
 - color (brush) : font color
-
+### ThemeColor
+- light (ColorProps) : theme light
+- primary (ColorProps) : theme primary
+- success (ColorProps) : theme success
+- info (ColorProps) : theme info
+- warning (ColorProps) : theme warning
+- error (ColorProps) : theme error
+- dark (ColorProps) : theme dark
+#### ColorProps
+- name (string) : color name
+- weakest (brush) : weakest color
+- weaker (brush) : weaker color
+- normal (brush) : normal color
+- deeper (brush) : deeper color
+- deepest (brush) : deepest color
+- font (brush) : font color
+- opacity (brush) : opacity color
+### ThemePadding
+- none (PaddingProps) : theme padding none
+- tip (PaddingProps) : theme padding tip
+- tag (PaddingProps) : theme padding tag
+- icon (PaddingProps) : theme padding icon
+- small (PaddingProps) : theme padding small
+- normal (PaddingProps) : theme padding normal
+- large (PaddingProps) : theme padding large
+#### PaddingProps 
+- padding-top (length) : padding top
+- padding-bottom: (length) : padding bottom
+- padding-left (length) : padding left
+- padding-right (length) : padding right
+- padding-same (length) : padding
+### ThemeBorder
+- none (BorderProps) : no border 
+- small (BorderProps) : small border 
+- normal (BorderProps) : normal border 
+- large (BorderProps) : large border 
+- x-large (BorderProps) : x-large border 
+- circle:`({
+      none:BorderProps,
+      small:BorderProps,
+      normal:BorderProps,
+      large:BorderProps,
+      x-large:BorderProps,
+    })` : circle border 
+#### BorderProps
+- border-radius (length) : border radius
+- border-width (length) : border width
+- border-color (brush) : color of border
+### SizeProps
+- small (length) : size small
+- normal (length) : size normal
+- large (length) : size large
+- largest (length) : size largest
+### ThemeShadow
+- low1 (ShadowProps) : lowest shadow
+- low2 (ShadowProps) : lower shadow
+- low3 (ShadowProps) : low shadow
+- high1 (ShadowProps) : high shadow
+- high2 (ShadowProps) : higher shadow
+- high-empty (ShadowProps) : high blur but no x and y shadow
+#### ShadowProps
+- x (length) : shadow x
+- y (length) : shadow y
+- blur (length) : shadow blur
+### ThemeSpace
+- none (length) : spacing when width == none(0px)
+- len20 (length) : spacing when width == 20px
+- len40 (length) : spacing when width == 40px
+- len60 (length) : spacing when width == 60px
+- len80 (length) : spacing when width == 80px
+- len120 (length) : spacing when width == 120px
+- len160 (length) : spacing when width == 160px
+- len200 (length) : spacing when width == 200px
+- len240 (length) : spacing when width == 240px
+- len280 (length) : spacing when width == 280px
+- len320 (length) : spacing when width == 320px
+- len360 (length) : spacing when width == 360px
+- len400 (length) : spacing when width == 400px
+- len440 (length) : spacing when width == 440px
+- len480 (length) : spacing when width == 480px
+- len520 (length) : spacing when width == 520px
+- len560 (length) : spacing when width == 560px
