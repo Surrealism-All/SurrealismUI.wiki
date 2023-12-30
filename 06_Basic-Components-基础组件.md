@@ -164,7 +164,7 @@ component TestDivider inherits Window {
   }
 }
 ```
-# SIcon
+# `SIcon` 图标
 
 this is a icon container, better than Image
 
@@ -192,7 +192,7 @@ SIcon{
 }
 ```
 
-# SCard
+# `SCard` 卡片
 
 A very simple universal card without any layout or restrictions
 
