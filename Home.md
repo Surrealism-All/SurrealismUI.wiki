@@ -12,3 +12,4 @@ Welcome to the SurrealismUI wiki!
 |Form Components 表单组件|[Form Components](https://github.com/Surrealism-All/SurrealismUI/wiki/08_Form-Component--%E8%A1%A8%E5%8D%95%E7%BB%84%E4%BB%B6)|
 |Nav Components 导航组件|[Nav Components](https://github.com/Surrealism-All/SurrealismUI/wiki/09_Nav-Components-%E5%AF%BC%E8%88%AA%E7%BB%84%E4%BB%B6)|
 |Feedback Components 反馈组件|[Feedback Components]()|
+|Updates 更新历史|[Updates](https://github.com/Surrealism-All/SurrealismUI/wiki/Updates)|
