@@ -211,7 +211,7 @@ component TestWindow inherits Window {
  
 }
 ```
-# SLoading
+# `SLoading` 加载
 This is a loading component that you can embed anywhere you want to add a loading animation
 ## properties inherits Window
 - in property <int> font-weight : loading text font weight
