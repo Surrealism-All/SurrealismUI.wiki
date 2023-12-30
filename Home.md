@@ -6,4 +6,4 @@ Welcome to the SurrealismUI wiki!
 |Install 安装|[install doc](https://github.com/Surrealism-All/SurrealismUI/wiki/01_Install)|
 |QuickStart 快速开始|[QuickStart](https://github.com/Surrealism-All/SurrealismUI/wiki/03_QuickStart)|
 |Build-In 内置|[Build‐In](https://github.com/Surrealism-All/SurrealismUI/wiki/04_Build%E2%80%90In)|
-|Component Category 组件分类|(Component Category)[https://github.com/Surrealism-All/SurrealismUI/wiki/05_Component-Category]|
+|Component Category 组件分类|[Component Category](https://github.com/Surrealism-All/SurrealismUI/wiki/05_Component-Category)|
