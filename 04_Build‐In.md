@@ -1151,21 +1151,307 @@ export struct SLoadingProps {
   iteration-count : int,
 }
 ```
-### 
+### SPersonaProps
 ```
+export struct SPersonaProps {
+  btn-text : string,
+  btns : [SButtonProps],
+  //avatar
+  avatar : image,
+  avatar-height: length,
+  avatar-theme : Themes,
+  card-width : length,
+  spacing : length,
+  //name
+  name : string,
+  name-height: length,
+  name-font-size: length,
+  name-font-weight : int,
+  name-theme: Themes,
+  name-font-family: string,
+  name-font-italic: bool,
+  //des
+  des : string,
+  des-height: length,
+  des-font-size: length,
+  des-font-weight : int,
+  des-theme: Themes,
+  des-font-family: string,
+  des-font-italic: bool,
+}
 ```
-### 
+### SPopupProps
 ```
+export struct SPopupProps {
+  is-show : bool,
+  theme : Themes,
+  mask-opacity : percent,
+}
 ```
-### 
+### SProgressProps
 ```
+export struct SProgressProps {
+  //font
+  font-weight : int,
+  font-size: length,
+  font-color : brush,
+  font-italic : bool,
+  font-family : string,
+  //theme
+  theme : Themes,
+  //hight-width
+  height : length,
+  width : length,
+  text : string,
+  progress : float,
+}
 ```
-### 
+### SRadioProps
 ```
+export struct SRadioProps {
+  font-weight : int,
+  font-size: length,
+  color : brush,
+  font-italic : bool,
+  font-family : string,
+  card-height : length,
+  card-width : length,
+  theme : Themes,
+  active-color: brush,
+  padding-type: PaddingType,
+  shadow-type: ShadowType,
+  border-type : BorderType,
+  text : string,
+  value : string,
+  actived : bool,
+}
 ```
-### 
+### SResultProps
 ```
+export struct SResultProps {
+  card-height : length,
+  card-width : length,
+  icon-size : length,
+  btns : [SButtonProps],
+  btn-text : string,
+  result-type: ResultType,
+  text : string,
+  padding-type: PaddingType,
+  shadow-type: ShadowType,
+  border-type : BorderType,
+  icon : image,
+  theme : Themes,
+}
 ```
-### 
+### SSelectProps
 ```
+export struct SSelectProps {
+  //font
+  font-weight : int,
+  font-size: length,
+  font-italic : bool,
+  font-family : string,
+  item-font-weight : int,
+  item-font-size: length,
+  item-font-italic : bool,
+  item-font-family : string,
+  //theme
+  theme : Themes,
+  //hight-width
+  card-height : length,
+  card-width : length,
+  padding-type:PaddingType,
+  shadow-type: ShadowType,
+  border-type : BorderType,
+  options : [SOption],
+  placeholder : string,
+  is-show : bool,
+}
 ```
+### SOption
+```
+export struct SOption {label:string,value:string}
+```
+### SSwitchProps
+```
+export struct SSwitchProps {
+  //container
+  card-height : length,
+  card-width : length,
+  padding-type: PaddingType,
+  shadow-type: ShadowType,
+  border-type : BorderType,
+  active : bool,
+  theme: Themes,
+  //switch-circle
+  switch-height : length,
+  switch-width : length,
+  switch-padding-type: PaddingType,
+  switch-shadow-type: ShadowType,
+  switch-border-type : BorderType,
+  switch-background-color : brush,
+  switch-border-color : brush,
+  switch-drop-shadow-color : color,
+}
+```
+### SSwitchGroupProps
+```
+export struct SSwitchGroupProps {
+  card-height : length,
+  card-width : length,
+  padding-type: PaddingType,
+  shadow-type: ShadowType,
+  border-type : BorderType,
+  active : string,
+  theme: Themes,
+  switchs : [SOption],
+  font-family : string,
+  font-weight : int,
+  font-size: length,
+  font-italic : bool,
+}
+```
+### STableProps
+```
+export struct STableProps {
+  //theme
+  columns : [SOption],
+  column-width : [length],
+  column-themes:[Themes],
+  viewport-height:length,
+  //tab
+  font-weight : int,
+  font-size: length,
+  font-color : brush,
+  font-italic : bool,
+  font-family : string,
+  //theme
+  theme : Themes,
+  padding-type: PaddingType,
+  shadow-type: ShadowType,
+  border-type : BorderType,
+  alignment: TextHorizontalAlignment,
+}
+```
+### STableColumnProps
+```
+export struct STableColumnProps {
+  index : int,
+  datas : [string],
+  height : length,
+  width : length,
+  //tab
+  font-weight : int,
+  font-size: length,
+  font-color : brush,
+  font-italic : bool,
+  font-family : string,
+  theme : Themes,
+  padding-type: PaddingType,
+  shadow-type: ShadowType,
+  border-type : BorderType,
+  alignment: TextHorizontalAlignment,
+}
+```
+### STagProps
+```
+export struct STagProps {
+  text : string,
+  font-size : length,
+  font-weight : int,
+  font-family : string,
+  font-italic : bool,
+  theme : Themes,
+  padding-type : PaddingType,
+  border-type : BorderType,
+  shadow-type : ShadowType
+}
+```
+### STextProps
+```
+struct STextProps {
+  font-family : string,
+  font-weight : int,
+  font-size : length,
+  color : brush,
+  font-italic : bool,
+  theme : Themes,
+  wrap :TextWrap,
+  overflow : TextOverflow,
+  letter-spacing : length,
+  horizontal-alignment : TextHorizontalAlignment,
+  vertical-alignment : TextVerticalAlignment,
+}
+```
+### STipProps
+```
+export struct STipProps {
+  //font
+  font-family : string,
+  font-weight : int,
+  font-size: length,
+  font-color : brush,
+  font-italic : bool,
+  //theme
+  theme : Themes,
+  wrap : TextWrap,
+  overflow : TextOverflow,
+  letter-spacing : length,
+  horizontal-alignment : TextHorizontalAlignment,
+  vertical-alignment : TextVerticalAlignment,
+  position : Position,
+  is-show : bool,
+  text : string,
+  tip-width : length,
+}
+```
+### STreeProps
+```
+export struct STreeProps {
+  //font
+  font-family : string,
+  font-weight : int,
+  font-size: length,
+  font-italic : bool,
+  //font
+  item-font-family : string,
+  item-font-weight : int,
+  item-font-size: length,
+  item-font-italic : bool,
+  //theme
+  theme : Themes,
+  //hight-width
+  height : length,
+  width : length,
+  padding-type: PaddingType,
+  shadow-type: ShadowType,
+  border-type : BorderType,
+  tree-data : TreeData
+}
+```
+## Build-In Function : `UseSurrealismFn`
+- pure public function count-height(h:length,padding:length)->length : count component height
+- pure public function count-width(w:length,padding:length)->length : count component weight
+- pure public function get-padding(size:PaddingType)->PaddingProps : get padding by PaddingType
+- pure public function get-shadow(shadow:ShadowType)->ShadowProps : get shadow by ShadowType
+- pure public function get-shadow-x(shadow:ShadowType)->length : get shadow x by ShadowType
+- pure public function get-shadow-y(shadow:ShadowType)->length : get shadow y by ShadowType
+- pure public function get-shadow-blur(shadow:ShadowType)->length : get shadow blur by ShadowType
+- pure public function get-border(border:BorderType)->BorderProps : get border by BorderType
+- pure public function get-space(w:length) -> length : get spacing by component width
+- pure public function deeper(theme:Themes,color:brush)->brush : get deeper theme color
+  - pure public function light-deeper(color:brush)->brush : get deeper light theme color
+  - pure public function primary-deeper(color:brush)->brush : get deeper primary theme color
+  - pure public function success-deeper(color:brush)->brush : get deeper success theme color
+  - pure public function info-deeper(color:brush)->brush : get deeper info theme color
+  - pure public function warning-deeper(color:brush)->brush : get deeper warning theme color
+  - pure public function error-deeper(color:brush)->brush : get deeper error theme color
+  - pure public function dark-deeper(color:brush)->brush : get deeper dark theme color
+- pure public function get-color(theme:Themes,level:ColorLevel)->brush : get color by theme and ColorLevel
+  - pure public function get-color-light(level:ColorLevel)->brush : get light color by ColorLevel
+  - pure public function get-color-dark(level:ColorLevel)->brush : get dark color by ColorLevel
+  - pure public function get-color-primary(level:ColorLevel)->brush : get primary color by ColorLevel
+  - pure public function get-color-info(level:ColorLevel)->brush : get info color by ColorLevel
+  - pure public function get-color-warning(level:ColorLevel)->brush : get warning color by ColorLevel
+  - pure public function get-color-success(level:ColorLevel)->brush : get success color by ColorLevel
+  - pure public function get-color-error(level:ColorLevel)->brush : get error color by ColorLevel
