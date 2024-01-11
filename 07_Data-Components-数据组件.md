@@ -51,6 +51,7 @@ component TestWindow inherits Window {
   }
 }
 ```
+![](https://github.com/Surrealism-All/SurrealismUI/blob/main/README/imgs/tag.png)
 # `STable` 表格
 In fact, it is just the header of the table and needs to be used together with `STableColumn` or `STableColumnFlex`
 ## properties inherits SCard
@@ -322,6 +323,7 @@ component TestWindow inherits Window {
   }
 }
 ```
+![](https://github.com/Surrealism-All/SurrealismUI/blob/main/README/imgs/collapse.png)
 # `SAvatar` 头像
 SAvatar is a avatar component that defaults to Icons.Avatar when there are no images available
 ## properties inherits SCard
@@ -365,6 +367,7 @@ component TestWindow inherits Window {
   }
 }
 ```
+![](https://github.com/Surrealism-All/SurrealismUI/blob/main/README/imgs/avatar.png)
 # `SCollection` 收缩盒
 SCollection is an expandable box that can be zoomed in or out by clicking (internal can also be used)
 ## properties (card)
@@ -412,7 +415,7 @@ component TestCollection inherits Window {
   }
 }
 ```
-
+![](https://github.com/Surrealism-All/SurrealismUI/blob/main/README/imgs/colection.png)
 # `SPersona` 个人信息
 This component is used to display simple user introduction information
 ## properties inherits SCard
@@ -488,6 +491,7 @@ component TestPersona inherits Window {
   }
 }
 ```
+![](https://github.com/Surrealism-All/SurrealismUI/blob/main/README/imgs/persona.png)
 # `SBadge` 勋章
 SBadge is a quick way to display user status or events
 ## properties inherits SCard
@@ -564,6 +568,7 @@ component TestCollection inherits Window {
   }
 }
 ```
+![](https://github.com/Surrealism-All/SurrealismUI/blob/main/README/imgs/badge.png)
 # SProgress
 SProgress is commonly used to display download progress or event processing progress
 
@@ -633,6 +638,7 @@ component TestDivider inherits Window {
   }
 }
 ```
+![](https://github.com/Surrealism-All/SurrealismUI/blob/main/README/imgs/progress.png)
 # `STree` 树型组件
 STree can be used to display directory structure, forming a parent-child relationship, and can be easily displayed
 ## properties inherits SCard
@@ -699,6 +705,7 @@ component TestTree inherits Window {
   }
 }
 ```
+![](https://github.com/Surrealism-All/SurrealismUI/blob/main/README/imgs/tree.png)
 # `SFile` 文件
 SFile can help users present file selectors GUI
 ## properties
@@ -754,3 +761,4 @@ export component TestFile inherits Window {
   }
 }
 ```
+![](https://github.com/Surrealism-All/SurrealismUI/blob/main/README/imgs/file.png)
