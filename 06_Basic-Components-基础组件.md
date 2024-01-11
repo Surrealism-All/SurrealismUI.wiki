@@ -45,7 +45,7 @@ component TestText inherits Window {
   }
 }
 ```
-
+![](https://github.com/Surrealism-All/SurrealismUI/blob/main/README/imgs/text.png)
 # `SButton` 按钮
 
 SButton is a button component that you can freely perform regular properties operations on
@@ -125,6 +125,7 @@ component TestButton inherits Window {
   }
 }
 ```
+![](https://github.com/Surrealism-All/SurrealismUI/blob/main/README/imgs/button.png)
 # `SDivider` 分割线
 
 A divider groups sections of content to create visual rhythm and hierarchy.
@@ -164,6 +165,7 @@ component TestDivider inherits Window {
   }
 }
 ```
+![](https://github.com/Surrealism-All/SurrealismUI/blob/main/README/imgs/divider.png)
 # `SIcon` 图标
 
 this is a icon container, better than Image
@@ -201,6 +203,7 @@ SIcon{
     theme: Themes.Primary;
 }
 ```
+![](https://github.com/Surrealism-All/SurrealismUI/blob/main/README/imgs/icon.png)
 
 # `SCard` 卡片
 
@@ -254,3 +257,4 @@ export component TestCard inherits Window {
   }
 }
 ```
+![](https://github.com/Surrealism-All/SurrealismUI/blob/main/README/imgs/card.png)
