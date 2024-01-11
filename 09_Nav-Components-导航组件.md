@@ -41,6 +41,7 @@ component TestHeader inherits Window {
   }
 }
 ```
+![](https://github.com/Surrealism-All/SurrealismUI/blob/main/README/imgs/header.png)
 # `SMenu` 菜单
 SMenu is a menu bar located on the left side that you can quickly generate through the menu-data property
 ## properties
@@ -79,3 +80,4 @@ component TestMenu inherits Window {
     }
 }
 ```
+![](https://github.com/Surrealism-All/SurrealismUI/blob/main/README/imgs/menu.png)
