@@ -348,7 +348,7 @@ component TestDialog inherits Window {
   }
 }
 ```
-![](https://github.com/Surrealism-All/SurrealismUI/blob/main/README/imgs/table.png)
+![](https://github.com/Surrealism-All/SurrealismUI/blob/main/README/imgs/dialog.png)
 # `SDrawer` 抽屉
 Sometimes, the Dialogue component does not meet our needs
 such as your form being too long, or if you need to temporarily display some documents, please use the SDrawer
