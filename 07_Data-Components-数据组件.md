@@ -265,62 +265,7 @@ component TestWindow inherits Window {
       header-title:"table";
       theme: Themes.Dark;
       details-height:280px;
-      STable{
-        theme: Dark;
-        width: 86%;
-        height: 80%;
-        column-themes:[Themes.Dark,Themes.Dark,Themes.Dark];
-        viewport-height: col1.height;
-        alignment: center;
-        columns: [
-          {label:"序号",value:"$index"},
-          {label:"username",value:"name"},
-          {label:"age",value:"age"},
-        ];
-        clicked(index,item)=>{
-          debug(index);
-          debug(item);
-        }
-        
-        col1:=STableColumn {
-          alignment: left;
-          datas:[
-            "1",
-            "2",
-            "3",
-            "3",
-            "3",
-          ];
-          width: parent.get-column-width(parent.width , 0);
-        }
-        STableColumn {
-          index:1;
-          width: parent.get-column-width(parent.width , 1);
-          datas:[
-            "Matt",
-            "John",
-            "Gary",
-            "Harry",
-            "Mary",
-          ];
-          clicked(col-index,index,value)=>{
-            debug(col-index);
-            debug(index);
-            debug(value);
-          }
-        }
-        STableColumn {
-          theme: Light;
-          width: parent.get-column-width(parent.width , 2);
-          datas:[
-            "16",
-            "12",
-            "19",
-            "21",
-            "11",
-          ];
-        }
-      }
+      
     }
   }
 }
