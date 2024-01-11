@@ -51,7 +51,9 @@ component TestWindow inherits Window {
   }
 }
 ```
+
 ![](https://github.com/Surrealism-All/SurrealismUI/blob/main/README/imgs/tag.png)
+
 # `STable` 表格
 In fact, it is just the header of the table and needs to be used together with `STableColumn` or `STableColumnFlex`
 ## properties inherits SCard
