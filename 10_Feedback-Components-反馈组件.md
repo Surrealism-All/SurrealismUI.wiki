@@ -92,6 +92,7 @@ export component TestResult inherits Window {
   }
 }
 ```
+![](https://github.com/Surrealism-All/SurrealismUI/blob/main/README/imgs/result.png)
 # `SPopup` 弹出框
 A masked popup layer appears in the current window
 And users will not be able to use the popup layer to cover the components under it. 
@@ -129,6 +130,7 @@ component TestPopup inherits Window {
   }
 }
 ```
+![](https://github.com/Surrealism-All/SurrealismUI/blob/main/README/imgs/popup.png)
 # `STip` 提示
 A tip provides supplemental, contextual information elevated near its target component
 ## properties
@@ -211,6 +213,7 @@ component TestWindow inherits Window {
  
 }
 ```
+![](https://github.com/Surrealism-All/SurrealismUI/blob/main/README/imgs/tip.png)
 # `SLoading` 加载
 This is a loading component that you can embed anywhere you want to add a loading animation
 ## properties inherits Window
@@ -263,6 +266,7 @@ export component TestLoading inherits Window {
     }
 }
 ```
+![](https://github.com/Surrealism-All/SurrealismUI/blob/main/README/imgs/loading.png)
 # `SDialog` 对话框
 SDialogs are used to confirm messages or events and display text
 ## properties
@@ -339,39 +343,12 @@ component TestDialog inherits Window {
     }
     dialog-detail:=Rectangle {
       height: 200px;
-      STable {
-        // you can use this way to get height
-        // it depends on how many datas in column
-        height: tcol1.get-height();
-        width: 350px;
-        
-        tcol1:=STableColumn {
-          border:false;
-          theme:Themes.Primary;
-          width: 100px;
-          name:"id";
-          // row-height:60px;
-          datas: ["101","102","103"];
-        }
-        STableColumn {
-          theme:Themes.Primary;
-          width: 100px;
-          name:"name";
-          datas: ["Mat","Jarry","Kaven"];
-        }
-        STableColumn {
-          theme:Themes.Primary;
-          width: 150px;
-          name:"Operations";
-          // cheat datas
-          datas: [" "," "," "];
-          operation-enabled:true;
-        }
-      }
+      
     }
   }
 }
 ```
+![](https://github.com/Surrealism-All/SurrealismUI/blob/main/README/imgs/table.png)
 # `SDrawer` 抽屉
 Sometimes, the Dialogue component does not meet our needs
 such as your form being too long, or if you need to temporarily display some documents, please use the SDrawer
@@ -416,7 +393,7 @@ component TestDrawer inherits Window {
   }
 }
 ```
-
+![](https://github.com/Surrealism-All/SurrealismUI/blob/main/README/imgs/drawer.png)
 # `SAlert` 通知
 SAlert is used to display important prompt information on the page
 ## properties
@@ -468,3 +445,4 @@ component TestAlert inherits Window {
   }
 }
 ```
+![](https://github.com/Surrealism-All/SurrealismUI/blob/main/README/imgs/alert.png)
