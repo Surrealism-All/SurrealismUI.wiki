@@ -94,6 +94,7 @@ export component TestInput inherits Window {
   }
 }
 ```
+![](https://github.com/Surrealism-All/SurrealismUI/blob/main/README/imgs/input.png)
 # `SStar` 评分
 SStar is a scoring component
 ## properties
@@ -256,6 +257,7 @@ component TestWindow inherits Window {
   }
 }
 ```
+![](https://github.com/Surrealism-All/SurrealismUI/blob/main/README/imgs/select.png)
 # `SLink` 链接
 SLink is commonly used to represent text connections or sharing
 ## properties
@@ -317,6 +319,7 @@ component TestWindow inherits Window {
   }
 }
 ```
+![](https://github.com/Surrealism-All/SurrealismUI/blob/main/README/imgs/link.png)
 # `SRadio` 单选框
 SRadio let people select a single item
 ## properties inherits Rectangle
@@ -381,6 +384,7 @@ component TestCollection inherits Window {
   }
 }
 ```
+![](https://github.com/Surrealism-All/SurrealismUI/blob/main/README/imgs/radio.png)
 # `SSwitch` 选项
 SSwitch is a switch used for simple judgment scenarios
 ## properties
@@ -434,6 +438,7 @@ component TestSwitch inherits Window {
     }
 }
 ```
+![](https://github.com/Surrealism-All/SurrealismUI/blob/main/README/imgs/switch.png)
 # `SSwitchGroup` 选项组
 SSwitchGroup switch group can contain more switch cases
 ## properties inherits SCard
@@ -482,3 +487,4 @@ component TestSwitchGroup inherits Window {
    }
 }
 ```
+![](https://github.com/Surrealism-All/SurrealismUI/blob/main/README/imgs/switch_group.png)
