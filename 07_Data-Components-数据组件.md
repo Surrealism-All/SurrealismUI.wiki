@@ -52,7 +52,7 @@ component TestWindow inherits Window {
 }
 ```
 # `STable` 表格
-In fact, it is just the header of a table and needs to be used in conjunction with STableColumn
+In fact, it is just the header of the table and needs to be used together with `STableColumn` or `STableColumnFlex`
 ## properties inherits SCard
 - in property <[Themes]> column-themes: table header columns' theme;
 - in property <length> viewport-height: table body viewport height
@@ -65,8 +65,8 @@ In fact, it is just the header of a table and needs to be used in conjunction wi
 - callback clicked(int,SOption) : run if click the Table Header
 
 ***
-## STableColumn
-STableColumn is table body , it covers the data of the table
+## `STableColumn` 简单表格列
+It is table body , it covers the data of the table , It is easy for just show text in Table
 ### properties inherits SCard
 - in-out property <int> index : column index
 - in property <[string]> datas : column datas
@@ -75,28 +75,34 @@ STableColumn is table body , it covers the data of the table
 - pure public function count-column-height()->length : count column height
 ### callbacks
 - callback clicked(int,int,string) : run if click the row item
-
+## `STableColumnFlex` 灵活表格列 inherits `STableColumn`
+It is also a kind of table body , but this component is more flexible ,  you can use with `STableColumnItem` together and define what will show in the table
+## `STableColumnItem` 表格单元格
+It is a component used to describe a cell in a table , It can help you define tables more easily.
 ## example
 ```slint
-import {STable,STableColumn, SCard} from "../../index.slint";
+import {STable,STableColumn, SCard,STableColumnItem,STableColumnFlex, SButton} from "../../index.slint";
 import {Themes,PaddingType,ShadowType,BorderType,PaddingProps,BorderProps,ShadowProps,UseSurrealismFn} from "../../use/index.slint";
-import { ROOT-STYLES,DefaultSCardProps } from "../../themes/index.slint";
+import { ROOT-STYLES,DefaultSCardProps,ComponentSchema } from "../../themes/index.slint";
 import { ScrollView } from "std-widgets.slint";
+import { STag } from "../../src/tag/index.slint";
+
 
 export component TestTable inherits Window {
   height: 500px;
-  width: 500px;
+  width: 600px;
   STable{
     theme: Dark;
-    width: 86%;
+    width: 90%;
     height: 36%;
-    column-themes:[Themes.Primary,Themes.Dark,Themes.Error];
+    column-themes:[Themes.Primary,Themes.Dark,Themes.Error,Themes.Dark];
     viewport-height:col1.height;
     alignment: center;
     columns: [
       {label:"序号",value:"$index"},
       {label:"username",value:"name"},
       {label:"age",value:"age"},
+      {label:"operate",value:"opt"},
     ];
     clicked(index,item)=>{
       debug(index);
@@ -130,21 +136,58 @@ export component TestTable inherits Window {
         debug(value);
       }
     }
-    STableColumn {
+    STableColumnFlex {
+      index: 2;
       theme: Light;
       width: parent.get-column-width(parent.width , 2);
-      datas:[
-        "16",
-        "12",
-        "19",
-        "21",
-        "11",
-      ];
+      height: self.count-column-height(5);
+      
+      for item[index] in ["16","22","31","9","18"]: STableColumnItem {
+        theme: parent.theme;
+        height: parent.height / 5;
+        callback row-click(string);
+        clicked => {
+          self.row-click(item);
+        }
+        row-click(row-item) => {
+          debug(row-item);
+        }
+        Rectangle {
+          STag {
+            text: @tr("Tag-{}",item);
+            theme: Primary;
+          }
+        }
+      }
+    }
+    STableColumnFlex {
+      index: 3;
+      theme: Dark;
+      width: parent.get-column-width(parent.width , 3);
+      height: self.count-column-height(5);
+      for item[index] in ["1","2","3"]: STableColumnItem {
+        height: parent.height / 5;
+        SButton {
+          text: @tr("operate-{}",item);
+          padding-type: PaddingType.Tag;
+        }
+      }
+      for item[index] in ["change","delete"]: STableColumnItem {
+        height: parent.height / 5;
+        SButton {
+          theme: Warning;
+          text: item;
+          padding-type: PaddingType.Tag;
+          clicked => {
+            debug("I am click!");
+          }
+        }
+      }
     }
   }
 }
 ```
-
+![](https://github.com/Surrealism-All/SurrealismUI/blob/main/README/imgs/table.png)
 # `SCollapse` 折叠面板
 
 SCollapse is a foldable panel
