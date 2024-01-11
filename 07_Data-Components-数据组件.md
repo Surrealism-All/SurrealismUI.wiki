@@ -418,7 +418,10 @@ component TestCollection inherits Window {
   }
 }
 ```
-![](https://github.com/Surrealism-All/SurrealismUI/blob/main/README/imgs/colection.png)
+
+https://github.com/Surrealism-All/SurrealismUI/assets/92167095/d5a2a80b-c0c3-46df-acae-f283b8117522
+
+
 # `SPersona` 个人信息
 This component is used to display simple user introduction information
 ## properties inherits SCard
