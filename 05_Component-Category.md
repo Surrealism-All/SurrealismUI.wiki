@@ -22,6 +22,7 @@
 |SProgress(进度条组件)|SProgress is commonly used to display download progress or event processing progress.And you can fully control it through the progress property|
 |STree(树型组件)|STree can be used to display directory structure, forming a parent-child relationship, and can be easily displayed|
 |SFile(文件组件)|SFile can help users present file selectors GUI|
+|SStep(步骤组件)|The Step component visualizes the progress of a sequence by breaking it down into individual steps. It allows for custom theming and supports indicating the current, completed, and pending steps through visual cues.|
 
 ## Form Components
 
@@ -54,3 +55,4 @@
 |SDialog(对话框组件)|SDialogs are used to confirm messages or events and display text|
 |SDrawer(抽屉组件)|Sometimes, the Dialogue component does not meet our needs.Such as your form being too long, or if you need to temporarily display some documents, please use the SDrawer|
 |SAlert(通知组件)|SAlert is used to display important prompt information on the page|
+|SPopover(气泡卡片组件)|A customizable popover component designed to display contextual information or interactive content, attached to an element and floating above the UI. It supports various positions and can be shown or hidden programmatically.|
