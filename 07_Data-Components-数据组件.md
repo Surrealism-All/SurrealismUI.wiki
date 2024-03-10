@@ -419,7 +419,7 @@ component TestCollection inherits Window {
 }
 ```
 
-https://github.com/Surrealism-All/SurrealismUI/assets/92167095/d5a2a80b-c0c3-46df-acae-f283b8117522
+![](https://github.com/Surrealism-All/SurrealismUI/blob/main/README/imgs/collection.gif)
 
 
 # `SPersona` 个人信息
