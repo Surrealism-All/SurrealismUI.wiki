@@ -575,20 +575,22 @@ component TestCollection inherits Window {
 }
 ```
 ![](https://github.com/Surrealism-All/SurrealismUI/blob/main/README/imgs/badge.png)
-# SProgress
+# SProgress(进度条)
 SProgress is commonly used to display download progress or event processing progress
 
 And you can fully control it through the progress property
 ## properties inherits Rectangle
 - in property <Themes> theme : progress theme
 - in property <string> text : display text
-- in-out property <float> progress : progress vaslue
+- in-out property <length> stroke-width : stroke width
+- in-out property <brush> stroke-color : color of the progress
+- in-out property <float> progress : progress value
 - in-out property <int> font-weight : display text font weight
 - in-out property <length> font-size: display text font size
 - in-out property <brush> font-color : display text font color
 - in-out property <bool> font-italic : display text font italic
 - in-out property <string> font-family : display text font family
-- private property <length> unit : unit of the progress
+- in property <bool> circle: use circle progress
 ## functions
 - pure public function get-progress() : get timely progress
 - public function full() : make progress 100%
@@ -600,51 +602,72 @@ And you can fully control it through the progress property
 import {SProgress,SButton} from "../../index.slint";
 import {Themes} from "../../use/index.slint";
 
-component TestDivider inherits Window {
-  height: 400px;
+component TestProgress inherits Window {
+  height: 680px;
   width: 400px;
-  background: #1e1f2a;
-  SProgress {
-    y: 100px;
-    progress: 10;
-  }
-  a:=SProgress {
-    y: 200px;
-    progress: 32;
-    theme:Primary;
-  }
-  SProgress {
-    y: 300px;
-    theme:Dark;
-    progress:86;
-  }
-  SButton{
-    x: 60px;
-    y: 340px;
-    text: "add";
-    clicked => {
-      a.add(5);
+
+  VerticalLayout {
+    spacing: 20px;
+    padding: 10px;
+    SProgress {
+      theme: Error;
+      height: 160px;
+      circle: true;
+      progress: 56%;
+      font-size: 32px;
+      font-weight: 700;
+      stroke-color: @linear-gradient(180deg, #ff1515 0%,  #41ff57 100%);
+      text: @tr("🚀{}%",round(self.progress * 100));
+      font-color: @linear-gradient(180deg, #ff1515 0%,  #4193ff 100%);
+    }
+    SProgress {
+      height: 100px;
+      circle: false;
+      progress: 89%;
+      font-size: 16px;
+      font-weight: 700;
+      stroke-color: @linear-gradient(90deg, #ff1515 0%,  #4741ff 100%);
+    }
+    b:= SProgress {
+      theme: Primary;
+      circle: false;
+      progress: 10%;
+    }
+    a:= SProgress {
+      height: 120px;
+      circle: true;
+      progress: 10%;
+    }
+    HorizontalLayout {
+      padding: 16px;
+      alignment: space-around;
+      SButton{
+        text: "add";
+        clicked => {
+          a.add(0.1);
+          b.add(0.1);
+        }
+      }
+      SButton{
+        text: "full";
+        clicked => {
+          a.full();
+          b.full();
+        }
+      }
+      SButton{
+        text: "clear";
+        clicked => {
+          a.clear();
+          b.clear();
+        }
+      }
     }
   }
-  SButton{
-    x: 160px;
-    y: 340px;
-    text: "full";
-    clicked => {
-      a.full();
-    }
-  }
-  SButton{
-    x: 260px;
-    y: 340px;
-    text: "clear";
-    clicked => {
-      a.clear();
-    }
-  }
+  
 }
 ```
-![](https://github.com/Surrealism-All/SurrealismUI/blob/main/README/imgs/progress.png)
+![](https://github.com/Surrealism-All/SurrealismUI/blob/main/README/imgs/progress.gif)
 # `STree` 树型组件
 STree can be used to display directory structure, forming a parent-child relationship, and can be easily displayed
 ## properties inherits SCard
@@ -768,3 +791,103 @@ export component TestFile inherits Window {
 }
 ```
 ![](https://github.com/Surrealism-All/SurrealismUI/blob/main/README/imgs/file.png)
+# Step
+The Step component visualizes the progress of a sequence by breaking it down into individual steps. It allows for custom theming and supports indicating the current, completed, and pending steps through visual cues.
+## Properties
+- in property <Themes> theme : The theme setting for the step component, defaulting to Dark.
+- in-out property <length> font-size : The font size used for step labels.
+- in-out property <int> font-weight : The font weight for step labels.
+- in-out property <bool> font-italic : Specifies whether the font for step labels is italic.
+- in-out property <string> font-family : The font family for step labels.
+- in-out property <brush> font-color : The color of the font used for step labels.
+- in-out property <int> active : The index of the currently active step.
+- in property <brush> active-color : The color indicating an active step.
+- in property <brush> done-color : The color indicating a completed step.
+- in property <brush> undone-color : The color indicating a pending step.
+- in property <[SStepOption]> options : An array of step options defining the sequence of steps.
+## Functions
+- public function next() : Advances the active step by one, unless it's the last step.
+- public function clear() : Resets the active step to the first step.
+- public function done() : Marks all steps as completed by setting the active step beyond the last step.
+- pure public function get-active() -> int : Returns the index of the currently active step.
+- pure function count-align(index:int) -> LayoutAlignment : Determines the alignment of a step based on its index in the sequence.
+- pure function status-color(index:int) -> brush : Returns the color that should be used for a step at the given index based on its status (active, done, or undone).
+## example
+```slint
+import { SButton,SStep } from "../../index.slint";
+component TestStep {
+  height: 400px;
+  width: 400px;
+  VerticalLayout {
+    padding: 24px;
+    spacing: 60px;
+    SStep {
+      active: 1;
+      height: 100px;
+      font-size: 16px;
+      options: [
+        {
+          label: "Step 1",
+          value: "1",
+          info: "This is Step 1😅",
+        },
+        {
+          label: "Step 2",
+          value: "2",
+          info: "This is Step 2",
+        },
+      ];
+    }
+    s:= SStep {
+      height: 100px;
+      font-size: 16px;
+      active: 3;
+      options: [
+        {
+          label: "Step 1",
+          value: "1",
+          info: "This is Step 1",
+        },
+        {
+          label: "Step 2",
+          value: "2",
+          info: "This is Step 2",
+        },
+        {
+          label: "Step 3",
+          value: "3",
+          info: "This is Step 3✅",
+        }
+      ];
+    }
+    HorizontalLayout {
+      spacing: 24px;
+      SButton {
+        text: "Next";
+        clicked => {
+          s.next();
+        }
+      }
+      SButton {
+        text: "Clear";
+        clicked => {
+          s.clear();
+        }
+      }
+      SButton {
+        text: "Done";
+        clicked => {
+          s.done();
+        }
+      }
+      SButton {
+        text: "Active";
+        clicked => {
+          debug(s.get-active());
+        }
+      }
+    }
+  }
+}
+```
+![](https://github.com/Surrealism-All/SurrealismUI/blob/main/README/imgs/step.gif)
