@@ -23,8 +23,8 @@
 |STree(树型组件)|STree can be used to display directory structure, forming a parent-child relationship, and can be easily displayed|
 |SFile(文件组件)|SFile can help users present file selectors GUI|
 |SStep(步骤组件)|The Step component visualizes the progress of a sequence by breaking it down into individual steps. It allows for custom theming and supports indicating the current, completed, and pending steps through visual cues.|
-|SPagination|A component designed for navigating through pages, providing options for customization and various interactions.|
-|SKeyBoard|A customizable keyboard component for various input types including numbers, alphabets, and computer keyboard layouts.|
+|SPagination(分页器)|A component designed for navigating through pages, providing options for customization and various interactions.|
+|SKeyBoard(虚拟键盘)|A customizable keyboard component for various input types including numbers, alphabets, and computer keyboard layouts.|
 
 ## Form Components
 
