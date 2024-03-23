@@ -891,3 +891,169 @@ component TestStep {
 }
 ```
 ![](https://github.com/Surrealism-All/SurrealismUI/blob/main/README/imgs/step.gif)
+
+# SKeyBoard (虚拟键盘)
+A customizable keyboard component for various input types including numbers, alphabets, and computer keyboard layouts.
+## Properties
+- in property <Themes> theme: Themes.Dark; The theme of the keyboard, defaulting to dark mode.
+- in property <length> font-size: 16px; The font size used in the keyboard.
+- in-out property <KeyBoardType> keyboard-type: KeyBoardType.PhoneNumber; The type of keyboard layout (e.g., phone number, phone alphabet, computer).
+## Callbacks
+- callback clicked(SKeyItem): Triggered when a key is clicked, returning the key item clicked.
+## example
+```slint
+import {SText,SCard, SKeyBoard} from "../../index.slint";
+import { KeyBoardType } from "../../use/index.slint";
+component TestKeyBoardAlpha {
+    height: 460px;
+    width: 300px;
+    t:= SText {
+        y: 100px;
+        theme: kb.theme;
+        font-weight: 700;
+        wrap: word-wrap;
+        text: "Click Keyboard !";
+    }
+    
+    SCard {
+        y: root.height - self.height;
+        card-height: 200px;
+        width: 100%;
+        theme: Dark;
+        kb:= SKeyBoard { 
+            theme: parent.theme;
+            keyboard-type: KeyBoardType.PhoneAlpha;
+            clicked(key) =>{
+                t.text = @tr("You Clicked=> \nlabel: {}\n",key.label);
+                // See enum KeyItems
+                debug(key.value);
+            }
+        }
+    }
+    
+}
+
+component TestKeyBoardNumber {
+    height: 460px;
+    width: 300px;
+    t:= SText {
+        y: 100px;
+        theme: kb.theme;
+        font-weight: 700;
+        text: "Click Keyboard !";
+    }
+    SCard {
+        y: root.height - self.height;
+        card-height: 200px;
+        width: 100%;
+        theme: Info;
+        kb:= SKeyBoard {
+            theme: parent.theme;
+            keyboard-type: KeyBoardType.PhoneNumber;
+            clicked(key) =>{
+                t.text = @tr("You Clicked=> \nlabel: {}\n",key.label);
+                // See enum KeyItems
+                debug(key.value);
+            }
+        }
+    }
+}
+
+component TestKeyBoardAll {
+    height: 400px;
+    width: 720px;
+    t:= SText {
+        y: 30px;
+        theme: kb.theme;
+        color: #dc774c;
+        font-weight: 700;
+        wrap: word-wrap;
+        text: "Click Keyboard !";
+    }
+    
+    SCard {
+        y: root.height - self.height;
+        card-height: 300px;
+        width: 100%;
+        theme: Dark;
+        kb:= SKeyBoard { 
+            theme: Light;
+            keyboard-type: KeyBoardType.Computer;
+            clicked(key) =>{
+                t.text = @tr("You Clicked=> \nlabel: {}\n",key.label);
+                // See enum KeyItems
+                debug(key.value);
+            }
+        }
+    }
+}
+
+```
+![](https://github.com/Surrealism-All/SurrealismUI/blob/main/README/imgs/keyboard_phone_alpha.png)
+![](https://github.com/Surrealism-All/SurrealismUI/blob/main/README/imgs/keyboard_phone_number.png)
+![](https://github.com/Surrealism-All/SurrealismUI/blob/main/README/imgs/keyboard_all.png)
+
+# SPagination(分页器)
+A component designed for navigating through pages, providing options for customization and various interactions.
+## Properties
+- in property <Themes> theme: Themes.Dark; Specifies the theme of the pagination component, with a default of dark mode.
+- in-out property <int> active: 0; The current active page.
+- in property <int> page-size: 10; The number of items per page.
+- in property <int> total: 50; The total number of items across all pages.
+- in property <image> pre-icon: UseIcons.icons.Left; The icon used for the "previous page" button.
+- in property <image> next-icon: UseIcons.icons.Right; The icon used for the "next page" button.
+- in property <length> size: 18px; The size of the pagination component.
+- in property <int> visible-range: 5; The number of visible page buttons in the pagination component.
+## Functions
+- pure function get-color(hover: bool, index: int, self-color: brush) -> brush; Determines the color of page buttons based on the hover state and if it's the active page.
+- pure function to-left() -> bool; Determines if the "move to left" action should be available based on the current active page and the total number of pages.
+- pure function to-right() -> bool; Determines if the "move to right" action should be available based on the current active page and the total number of pages.
+## Callbacks
+- callback pre(int, int); Triggered when the "previous page" button is clicked.
+- callback next(int, int); Triggered when the "next page" button is clicked.
+- callback clicked(int, int); Triggered when a specific page number is clicked.
+## example
+```slint
+import { SPagination } from "../../index.slint";
+import {Themes,UseIcons} from "../../use/index.slint";
+export component TestPagination inherits Window {
+    height: 400px;
+    width: 560px;
+    background: #1d2125;
+    VerticalLayout {
+        padding-top: 32px;
+        padding-bottom: 32px;
+        alignment: space-around;
+        Rectangle {
+            a := SPagination {
+                page-size: 10;
+                total: 100;
+                visible-range: 6;
+            }
+        }
+
+        Rectangle {
+            Text {
+                // current-page is index
+                text: @tr("current-page: {}",a.active);
+                font-size: 16px;
+                color: #fff;
+            }
+        }
+
+        Rectangle {
+            p := SPagination {
+                theme: Themes.Primary;
+                active: 2;
+                page-size: 30;
+                total: 100;
+                pre-icon: @image-url("../../icons/to-left.svg");
+                size: 16px;
+                next-icon: @image-url("../../icons/to-right.svg");
+            }
+        }
+    }
+}
+
+```
+![](https://github.com/Surrealism-All/SurrealismUI/blob/main/README/imgs/pagination.png)
